@@ -1,0 +1,47 @@
+---
+author: Zhehuan Zhang
+output:
+  html_document:
+    toc: true
+    toc_depth: 4
+    toc_float: true
+    dev: 'svg'
+  md_document:
+    variant: gfm
+bibliography: bibliography.ris
+---
+## Overview
+In this module, it introduce a new tool, DeepVariant, it is a deep learning-based variant caller, to identify the germline variant from their sequencing data, and it identified the geneomic difference in the same single individual. 
+Variant identifiacation annd analysis with variant callers can showed more about genomic differnece.[@McKenna] 
+
+For variant calling, it mainly have three step to operate.The first is to obtaion the whole sequencing data from file like fastq file.[@Li] And next, is align the sequence, then create BAM files.[@Poplin] Moreover, using variant calling identifying the difference between results and genome, output to a VCF file. Then we can analyze the result and do other research.[@Bolger]
+
+## Method
+
+1. getGenome.sh
+For this code. it can using wget with '-c' to obtain the reference genome of GRCh38 downloand from online databse. '-o' is saves the reference file to using different name. 'get.err' and 'get.log' are use for monitor.
+
+2.getReads.sh
+For this coding.'fastq_dump' can dlwnloads the NGS reads. '--split -files' is used to dump each read into differnet files with suffix corresponding to read. 'getReads.err' and 'getReads.log' can generated. after this code ran,two fastq file are generated.
+
+3.trimReads.sh
+for this code.it uses Trimmomatic to trim the NGS reads, SRR6808334.the first line is to using Trimmomatic, its a hava program, and find the path.'PE' Indicates that we have paired end reads.'-threads' indicates how many server threads to use for this job. '-phred33' indicate the quality encoding method used for reads.And then list the parameters read files. and then are ouput files for paired and unpaired output. 'HEADCROP'indicates the number of bases to remove from the beginning of quality. 'ILLUMINACLIP' specifies a file of adapter sequences and the number of mismatiches allowed in an adapter match.'LEAD' and 'TRAILING' specify the minimum quality for trimming the start and end of reads.'SLIDINGWINDOW' indicates the size of the sliding window and minimum average quality for bases in that window.'MINLEN' specifies the minimum length for a read to be kept. 
+
+4.indexGenome.sh
+this code use BWA to index the genome. '-a' is Algorithm for constructing BWT index. And 'bwtst' implemented inbw-sw. '1>'and'2>' can monitor . 
+
+5.alignReads.sh
+This code Align the reads using bwa mem.'-t 8' is 8 threads. '-R' complete read group header line. Abd the read group ID will be attached to every reads in the ouput. '-p' is assume the first input query file is interleaved paired -end FASTA'Q.  
+
+6. sort.sh
+This code using samtools to a sorted bam to sort file. '@' set number of sorting and compression threads '8'. '-m' approximately the maximum'4G' required memory oer thread. '-o' write the final sorted ouput to file (bam) and finally write 1>log  2> err
+
+7.indexReads.
+This code index reads. Using samtools to index.' -b' is create a BAI index. then 1> log 2> err.
+
+8.runDeepVariant.sh
+Produce a VCF file using DeepVariant. First set the environment,'VASE, INPUT_DIR, REF, BAM, OUTPUT_DIR,DATA_DIR, OUPUT VCF, OUTPUT_GVCF, LOG_DIR' And then create directory structure for the input data directory and the ouput directory. 'mkdir -p'.
+Next, need to downloads the Docker Community Edition. instll docker using instructions.'sudo apt-het -11 -y update.'Moreover, copy the data 'echo "Copying data".cp bam.sorted and bai and other file. Because DeepVariant is a containerized apllication. To pull the image , run the command:'sudo docker pull gcr.io/deepvariant-docker/deepvariant:${BIN_VERSION}"
+Finally start DeepVariant, then echo"Done." 
+
+## Reference

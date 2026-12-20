@@ -1,0 +1,52 @@
+---
+author: Zhehuan Zhang
+output:
+  
+  html_document:
+    toc: true
+    toc_depth: 4
+    toc_float: true
+    dev: 'svg'
+  md_document:
+    variant: gfm
+bibliography: bibliography.ris
+---
+
+## overview
+Title : de.R
+
+This is an R script with contents shown import the Salmon alignment into DeSeq2 and perform differential expression analysis.
+Method: Using R language to analyze
+ Load library method, such as tximport,readr,DESeq2,knitr to display formatted tables.
+
+ first read the tx2gene.csv and list it and the nread Sample.csv.
+ Then open file 'quant' and use txi to tximport it . reading in files with read_tsv
+ using count and average transcript length from tximport 
+ extimating size factors
+using avgTxlength from assays, correcting for library size
+ estimating dispersions
+gene-wise dispersion estimates
+ mean-dispersion relationship
+final dispesion estimates
+fiting model and testing
+
+then we will filter for adjusted p-value padj< .05, and merge pathways and pathways names with the result. the output will be deAnnotated.csv
+
+
+
+
+
+ 
+
+
+## Results
+
+```{R, code=readLines("de.R"), echo=TRUE, eval=TRUE}
+```
+## overview
+Title : de.R
+
+
+
+
+## Reference
